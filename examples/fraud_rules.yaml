@@ -1,0 +1,26 @@
+rules:
+  - id: FR001
+    type: duplicate_claim
+    description: "Claim ID appears more than once in the dataset"
+
+  - id: FR002
+    type: high_claim_amount
+    threshold: 10000
+    description: "Claim amount exceeds $10,000 — requires manual review"
+
+  - id: FR003
+    type: frequent_provider_billing
+    threshold: 5
+    description: "Provider submitted more than 5 claims in this dataset batch"
+
+  - id: FR004
+    type: repeated_member_procedure
+    threshold: 2
+    description: "Same member received the same procedure more than twice"
+
+  - id: FR005
+    type: missing_identifier
+    columns:
+      - provider_id
+      - member_id
+    description: "Required claim identifier (provider_id or member_id) is blank"

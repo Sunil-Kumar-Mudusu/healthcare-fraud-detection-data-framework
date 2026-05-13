@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "hfddf"
+version = "1.0.0"
+description = "Healthcare Fraud Detection Data Framework — multi-layer claims analysis with rule engine, anomaly detection, and risk scoring"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sunil Kumar Mudusu", email = "skumar.mudusu@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.3",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
